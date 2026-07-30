@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+/*
+  Design tokens.
+
+  Direction: the app borrows its structure from the printed nutrition panel —
+  graduated rule weights, tracked-out caps for labels, strict tabular numerals —
+  but not its costume. Warm paper and a deep teal brand keep it appetising
+  rather than clinical.
+
+  One hard constraint drives the palette: the calorie gauge has to mean
+  something in green / amber / red, so the *brand* colour must never be green,
+  amber, or red. Hence teal. The macro hues are likewise picked to sit far from
+  the status ramp, so a full protein bar never reads as "you're over".
+*/
+:root {
+  --paper: #f5f2ec;
+  --card: #ffffff;
+  --card-sunken: #faf8f4;
+  --line: #e4ded3;
+  --line-strong: #cdc4b6;
+
+  --ink: #14110f;
+  --ink-soft: #6e655c;
+  --ink-faint: #9c9287;
+
+  --brand: #1f4e5f;
+  --brand-hover: #173d4b;
+  --brand-tint: #e8f0f2;
+  --brand-ink: #ffffff;
+
+  /* Status ramp — used only for goal progress. */
+  --good: #3e7c4a;
+  --good-tint: #e9f2ea;
+  --warn: #b57c1c;
+  --warn-tint: #f8f0dd;
+  --over: #b23b2e;
+  --over-tint: #fbeae7;
+
+  /* Macros — deliberately off the status ramp. */
+  --protein: #2e6e7e;
+  --carbs: #7c6bb0;
+  --fat: #c2703d;
+
+  --focus: #1f4e5f;
+  --radius: 0.875rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12100e;
+    --card: #1a1715;
+    --card-sunken: #211d1a;
+    --line: #302b27;
+    --line-strong: #443d37;
+
+    --ink: #f7f4ef;
+    --ink-soft: #a89d92;
+    --ink-faint: #7c7268;
+
+    --brand: #5fa9bd;
+    --brand-hover: #7cc0d2;
+    --brand-tint: #17282e;
+    --brand-ink: #0d1416;
+
+    --good: #6fb37c;
+    --good-tint: #18251a;
+    --warn: #d7a53f;
+    --warn-tint: #2a2113;
+    --over: #e0705f;
+    --over-tint: #2b1613;
+
+    --protein: #5fa9bd;
+    --carbs: #a99ad8;
+    --fat: #e0975f;
+
+    --focus: #7cc0d2;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-sunken: var(--card-sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-tint: var(--brand-tint);
+  --color-brand-ink: var(--brand-ink);
+
+  --color-good: var(--good);
+  --color-good-tint: var(--good-tint);
+  --color-warn: var(--warn);
+  --color-warn-tint: var(--warn-tint);
+  --color-over: var(--over);
+  --color-over-tint: var(--over-tint);
+
+  --color-protein: var(--protein);
+  --color-carbs: var(--carbs);
+  --color-fat: var(--fat);
+
+  --font-display: var(--font-archivo);
+  --font-sans: var(--font-instrument-sans);
+
+  --radius-card: var(--radius);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Every number here exists to be compared against another number directly
+   above or below it, so figures are tabular wherever they appear. */
+.num {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* The label voice borrowed from the nutrition panel: small, tracked out, caps.
+   Used for section eyebrows and data labels — never for anything clickable. */
+.eyebrow {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Newly logged entries slide in, so an add is felt and not just seen. */
+@keyframes entry-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-entry-in {
+  animation: entry-in 220ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}

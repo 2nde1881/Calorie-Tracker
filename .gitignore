@@ -1,0 +1,48 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+out/
+.next/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+
+# Env/cache
+.cache/
+.env.backup
+
+# Local SQLite database. The glob must cover -wal and -shm too: those are
+# WAL sidecar files holding real logged rows, not just scratch.
+/db/*.db
+/db/*.db-*
+
+# TypeScript
+*.tsbuildinfo
+
+# Agent tooling — local state and vendored skills, restorable from
+# skills-lock.json. Not part of the app.
+.claude/*.local.md
+.claude/settings.local.json
+.claude/skills/
+.agents/skills/
+.playwright-mcp/
